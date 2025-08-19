@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>จองห้องประชุม</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background-color: #f2f2f2;
+      margin: 0;
+    }
+    h2 {
+      text-align: center;
+      margin-top: 30px;
+      font-weight: bold;
+    }
+    form {
+      width: 400px;
+      margin: 30px auto;
+      background: rgb(255, 255, 255);
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #7c7c7c;
+      border-radius: 5px;
+      font-family: 'Sarabun', sans-serif;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #990000;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+    <h1>📍 SIAMTECH</h1>
+    <div class="welcome">
+      ยินดีต้อนรับ | <a href="login.php" style="color: white;">ออกจากระบบ</a>
+    </div>
+  </div>
+
+<div class="navbar">
+    <a href="index.html">หน้าแรก</a>
+    <a href="booking.html">จองห้องประชุม</a>
+    <a href="calendar.php">ปฏิทิน</a>
+    <a href="status.php">สถานะการจอง</a>
+    <a href="contact.php">ติดต่อเรา</a>
+  </div>
+
+<h2>จองห้องประชุม</h2>
+
+<form action="submit_booking.php" method="post">
+  <label for="date">วันที่:</label>
+  <input type="date" name="date" required>
+
+  <label for="start_time">เวลาเริ่มต้น:</label>
+<select name="start_time" required>
+  <option value="">--เลือกเวลา--</option>
+  <option value="08:00">08:00</option>
+  <option value="09:00">09:00</option>
+  <option value="10:00">10:00</option>
+  <option value="11:00">11:00</option>
+  <option value="12:00">12:00</option>
+  <option value="13:00">13:00</option>
+  <option value="14:00">14:00</option>
+  <option value="15:00">15:00</option>
+</select>
+
+<label for="end_time">เวลาสิ้นสุด:</label>
+<select name="end_time" required>
+  <option value="">--เลือกเวลา--</option>
+  <option value="09:00">09:00</option>
+  <option value="10:00">10:00</option>
+  <option value="11:00">11:00</option>
+  <option value="12:00">12:00</option>
+  <option value="13:00">13:00</option>
+  <option value="14:00">14:00</option>
+  <option value="15:00">15:00</option>
+</select>
+
+  <label for="department">แผนก:</label>
+  <input type="text" name="department" required>
+
+  <label for="phone">เบอร์โทร:</label>
+  <input type="text" name="phone" required>
+
+  <label for="topic">หัวข้อประชุม:</label>
+  <input type="text" name="topic" required>
+
+  <label for="participants">จำนวนผู้เข้าร่วม:</label>
+  <input type="number" name="participants" min="1">
+
+ <label for="equipment">อุปกรณ์ที่ต้องการ:</label>
+<textarea id="equipment" name="equipment" rows="3" 
+  style="resize: none; width: 100%; border: 1px solid #7c7c7c; border-radius: 5px; padding: 10px;"></textarea>
+
+  <button type="submit">บันทึกการจอง</button>
+</form>
+
+</body>
+</html>

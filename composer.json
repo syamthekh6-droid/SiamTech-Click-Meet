@@ -1,0 +1,13 @@
+{
+  "name": "siamtech/booking-system",
+  "description": "Room booking with PDF print",
+  "require": {
+    "php": ">=7.4",
+    "setasign/fpdi-tfpdf": "^2.3"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/"
+    }
+  }
+}

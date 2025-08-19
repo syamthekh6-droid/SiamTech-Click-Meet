@@ -1,0 +1,156 @@
+.topbar {
+  background-color: #8B0000; /* สีแดงเลือดหมู */
+  color: white;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Kanit', sans-serif;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.topbar .welcome {
+  font-size: 14px;
+}
+.navbar {
+  background-color: #cc0000; /* สีแดงสด */
+  display: flex;
+  justify-content: center;
+  padding: 10px 0;
+  font-family: 'Kanit', sans-serif;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  margin: 0 20px;
+  font-weight: bold;
+  font-size: 16px;
+  transition: all 0.2s ease-in-out;
+}
+
+.navbar a:hover {
+  text-decoration: underline;
+  color: #ffcccc;
+}
+.day-holiday{ background:#ffecec !important; color:#b30000 !important; position:relative; }
+.day-holiday::after{ content:"วันหยุด"; position:absolute; right:6px; bottom:6px; font-size:10px; background:#b30000; color:#fff; padding:2px 4px; border-radius:6px; }
+.day-disabled{ pointer-events:none; opacity:.6; }
+.day-full { background: #ffcccc !important; }
+.day-available { background: #e6ffe6 !important; }
+.status-label {
+    font-size: 12px;
+    margin-top: 4px;
+    font-weight: bold;
+}
+.status-label.full { color: #b30000; }
+.status-label.available { color: #006600; }
+/* ====== ปรับเลย์เอาต์เซลล์ให้เรียงสวย ====== */
+.calendar { width: 70%; margin: 0 auto 40px; border-collapse: collapse; background: #fff;
+  box-shadow: 0 8px 24px rgba(0,0,0,.08); border-radius: 12px; overflow: hidden; }
+
+.calendar th, .calendar td {
+  border: 1px solid #e6e6e6;
+  vertical-align: top;
+  position: relative;
+  padding: 12px;
+}
+
+/* เลขวันที่ให้เด่น มุมซ้ายบน และไม่ชนรายการเวลา */
+.calendar td .date{
+  position: absolute;
+  top: 6px; left: 8px;
+  background: #fff; color: #222;
+  border-radius: 8px; padding: 2px 6px;
+  font-weight: 800; z-index: 2;
+  box-shadow: 0 1px 2px rgba(0,0,0,.08);
+}
+
+/* รายการเวลาให้เรียงเป็นกริด 2 คอลัมน์ สม่ำเสมอ */
+.slots{
+  margin-top: 28px;           /* เว้นจากเลขวันที่ */
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 8px;
+  align-content: start;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.slot{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 8px;
+  white-space: nowrap;        /* ไม่ตัดบรรทัด */
+}
+
+.slot .t{ font-weight: 700; opacity: .9; font-variant-numeric: tabular-nums; }
+.slot.free { background: #eaffea; color: #1e7e34; font-weight: 600; }
+.slot.busy { background: #ffdddd; color: #b30000; font-weight: 600; }
+
+/* ====== วันหยุด — แสดงเฉพาะป้าย “วันหยุด” ตรงกลาง ====== */
+.day-holiday{ background:#ffecec !important; color:#b30000 !important; position:relative; }
+.day-holiday .slots{ display: none !important; }     /* ซ่อนรายการเวลา */
+.day-holiday .day-link{ pointer-events: none; }
+.day-holiday::after{
+  content: "วันหยุด";
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 18px; font-weight: 700;
+  background: #b30000; color: #fff;
+  padding: 6px 14px; border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.15);
+}
+
+/* หน้าจอแคบ: ให้เป็นคอลัมน์เดียวเพื่อไม่ล้น */
+@media (max-width: 900px){
+  .calendar { width: 100%; }
+  .slots { grid-template-columns: 1fr; }
+}
+/* ===== ป้ายวันหยุด: อยู่กลาง + เป็นแถบยาว ไม่ตัดบรรทัด ===== */
+.day-holiday{
+  position: relative;
+  background:#ffecec !important;
+  color:#b30000 !important;
+}
+
+/* ซ่อนรายการเวลาและปิดคลิก */
+.day-holiday .slots{ display: none !important; }
+.day-holiday .day-link{ pointer-events: none; }
+
+/* ป้ายวันหยุดตรงกลางแบบแถบยาว */
+.day-holiday::after{
+  content: "วันหยุด";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  white-space: nowrap;              /* ไม่ตัดบรรทัด */
+  line-height: 1;                   /* สูงพอดี ไม่ดันลงล่าง */
+  padding: 8px 16px;                /* ขยายให้เป็นแถบยาว */
+  border-radius: 999px;             /* มนทั้งแท่ง */
+
+  background: #b30000;
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+
+  /* กันล้นขอบเซลล์ (เหลือระยะจากขอบ 14px) */
+  max-width: calc(100% - 28px);
+  box-shadow: 0 2px 6px rgba(0,0,0,.15);
+  overflow: hidden;                 /* ถ้าเกินก็ซ่อน ไม่ดันลงล่าง */
+}
